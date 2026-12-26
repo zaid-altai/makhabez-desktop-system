@@ -1,0 +1,67 @@
+{
+  "name": "mkh",
+  "version": "0.1.0",
+  "homepage": "./",
+  "private": true,
+  "main": "public/electron.js",
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "electron": "electron public/electron.js",
+    "dist": "npm run build && electron-builder --win --x64"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^7.3.6",
+    "axios": "^1.13.2",
+    "cors": "^2.8.5",
+    "html5-qrcode": "^2.3.8",
+    "joi": "^18.0.2",
+    "mongoose": "^9.1.1",
+    "qrcode": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.10.1",
+    "react-scripts": "^5.0.1",
+    "web-vitals": "^5.1.0"
+  },
+  "devDependencies": {
+    "electron": "28.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.zaid.mkh",
+    "productName": "MKH-Bakery-System",
+    "asar": false,
+    "files": [
+      "build/**/*",
+      "public/electron.js"
+    ],
+    "extraResources": [
+      {
+        "from": "server",
+        "to": "server"
+      }
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}
